@@ -27,6 +27,27 @@ static int	report_error(const char *message)
 	return (EXIT_FAILURE);
 }
 
+static void	free_map(char **map)
+{
+	int	row;
+
+	if (map == NULL)
+		return ;
+	row = 0;
+	while (map[row] != NULL)
+	{
+		free(map[row]);
+		row++;
+	}
+	free(map);
+}
+
+static void	cleanup_game(t_game *game)
+{
+	free_map(game->map);
+	*game = (t_game){0};
+}
+
 int	main(int argc, char **argv)
 {
 	t_game		game;
@@ -36,6 +57,7 @@ int	main(int argc, char **argv)
 		return (report_error("Usage: ./so_long <map.ber>"));
 	game = (t_game){0};
 	error = read_map(&game, argv[1]);
+	cleanup_game(&game);
 	if (error != NULL)
 		return (report_error(error));
 	return (EXIT_SUCCESS);

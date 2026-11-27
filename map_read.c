@@ -13,6 +13,7 @@
 #include "so_long.h"
 #include <fcntl.h>
 #include <limits.h>
+#include <stdlib.h>
 #include <unistd.h>
 
 static int	has_ber_extension(const char *path)
@@ -76,6 +77,26 @@ static const char	*measure_map(int fd, t_game *game)
 	return (NULL);
 }
 
+static const char	*load_rows(int fd, t_game *game)
+{
+	int	y;
+
+	y = 0;
+	game->map = malloc(((size_t)game->height + 1) * sizeof(*game->map));
+	game->map[0] = NULL;
+	while (y < game->height)
+	{
+		game->map[y] = malloc((size_t)game->width + 1);
+		game->map[y + 1] = NULL;
+		if (read_row(fd, game->map[y], game->width) != game->width)
+			return ("Map changed or could not be read.");
+		y++;
+	}
+	if (read_row(fd, NULL, game->width) != 0)
+		return ("Map changed or could not be read.");
+	return (NULL);
+}
+
 const char	*read_map(t_game *game, const char *path)
 {
 	const char	*error;
@@ -87,6 +108,13 @@ const char	*read_map(t_game *game, const char *path)
 	if (fd == -1)
 		return ("Cannot open the map file.");
 	error = measure_map(fd, game);
+	close(fd);
+	if (error != NULL)
+		return (error);
+	fd = open(path, O_RDONLY);
+	if (fd == -1)
+		return ("Cannot reopen the map file.");
+	error = load_rows(fd, game);
 	close(fd);
 	return (error);
 }
