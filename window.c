@@ -13,6 +13,8 @@
 #include "so_long.h"
 #include "mlx.h"
 
+#define KEY_PRESS_EVENT 2
+#define KEY_PRESS_MASK 1
 #define WINDOW_CLOSE_EVENT 17
 
 int	stop_loop(void *param)
@@ -34,6 +36,8 @@ const char	*run_window(t_game *game)
 	error = load_images(game);
 	if (error != NULL)
 		return (error);
+	mlx_hook(game->window, KEY_PRESS_EVENT, KEY_PRESS_MASK,
+		handle_key, game);
 	mlx_hook(game->window, WINDOW_CLOSE_EVENT, 0, stop_loop, game);
 	mlx_expose_hook(game->window, draw_map, game);
 	draw_map(game);
