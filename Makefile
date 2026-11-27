@@ -4,7 +4,7 @@ CFLAGS = -Wall -Wextra -Werror
 CPPFLAGS = -Iminilibx-linux
 LDFLAGS = -Lminilibx-linux
 LDLIBS = -lmlx -lXext -lX11 -lm -lbsd
-SRCS = main.c map_read.c map_validate.c
+SRCS = main.c map_read.c map_validate.c path_check.c
 OBJS = $(SRCS:.c=.o)
 
 all: $(NAME)

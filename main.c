@@ -59,6 +59,8 @@ int	main(int argc, char **argv)
 	error = read_map(&game, argv[1]);
 	if (error == NULL)
 		error = validate_map(&game);
+	if (error == NULL)
+		error = validate_path(&game);
 	cleanup_game(&game);
 	if (error != NULL)
 		return (report_error(error));

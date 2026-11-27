@@ -35,5 +35,6 @@ typedef struct s_game
 
 const char	*read_map(t_game *game, const char *path);
 const char	*validate_map(t_game *game);
+const char	*validate_path(const t_game *game);
 
 #endif
