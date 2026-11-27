@@ -37,6 +37,8 @@ static void	print_move(const t_game *game)
 {
 	write(STDOUT_FILENO, "Move: ", 6);
 	put_number(game->moves);
+	write(STDOUT_FILENO, " Coin: ", 7);
+	put_number(game->collectibles);
 	write(STDOUT_FILENO, "\n", 1);
 }
 
@@ -51,6 +53,8 @@ static void	try_move(t_game *game, int dx, int dy)
 	tile = game->map[y][x];
 	if (tile == '1')
 		return ;
+	if (tile == 'C')
+		game->collectibles--;
 	game->map[game->player_y][game->player_x] = '0';
 	game->map[y][x] = 'P';
 	game->player_x = x;
