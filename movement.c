@@ -51,7 +51,7 @@ static void	try_move(t_game *game, int dx, int dy)
 	x = game->player_x + dx;
 	y = game->player_y + dy;
 	tile = game->map[y][x];
-	if (tile == '1')
+	if (tile == '1' || (tile == 'E' && game->collectibles != 0))
 		return ;
 	if (tile == 'C')
 		game->collectibles--;
@@ -61,7 +61,10 @@ static void	try_move(t_game *game, int dx, int dy)
 	game->player_y = y;
 	game->moves++;
 	print_move(game);
-	draw_map(game);
+	if (tile == 'E')
+		stop_loop(game);
+	else
+		draw_map(game);
 }
 
 int	handle_key(unsigned long key, void *param)
