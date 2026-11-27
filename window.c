@@ -35,6 +35,8 @@ const char	*run_window(t_game *game)
 	if (error != NULL)
 		return (error);
 	mlx_hook(game->window, WINDOW_CLOSE_EVENT, 0, stop_loop, game);
+	mlx_expose_hook(game->window, draw_map, game);
+	draw_map(game);
 	mlx_loop(game->mlx);
 	return (NULL);
 }

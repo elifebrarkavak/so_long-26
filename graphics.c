@@ -30,3 +30,39 @@ const char	*load_images(t_game *game)
 	game->exit_image = load_texture(game->mlx, "textures/exit.xpm");
 	return (NULL);
 }
+
+static void	*tile_image(const t_game *game, char tile)
+{
+	if (tile == '1')
+		return (game->wall_image);
+	if (tile == 'P')
+		return (game->player_image);
+	if (tile == 'C')
+		return (game->collectible_image);
+	if (tile == 'E')
+		return (game->exit_image);
+	return (game->floor_image);
+}
+
+int	draw_map(void *param)
+{
+	t_game	*game;
+	int		x;
+	int		y;
+
+	game = param;
+	y = 0;
+	while (y < game->height)
+	{
+		x = 0;
+		while (x < game->width)
+		{
+			mlx_put_image_to_window(game->mlx, game->window,
+				tile_image(game, game->map[y][x]),
+				x * TILE_SIZE, y * TILE_SIZE);
+			x++;
+		}
+		y++;
+	}
+	return (0);
+}

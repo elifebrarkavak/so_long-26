@@ -40,6 +40,7 @@ const char	*validate_map(t_game *game);
 const char	*validate_path(const t_game *game);
 const char	*run_window(t_game *game);
 const char	*load_images(t_game *game);
+int			draw_map(void *param);
 int			stop_loop(void *param);
 
 #endif
