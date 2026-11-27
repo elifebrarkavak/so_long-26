@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "so_long.h"
+#include <limits.h>
 
 static int	valid_chars(const t_game *game)
 {
@@ -58,11 +59,69 @@ static int	check_walls(const t_game *game)
 	return (1);
 }
 
+static size_t	count_tile(const t_game *game, char tile)
+{
+	size_t	count;
+	int		x;
+	int		y;
+
+	count = 0;
+	y = 0;
+	while (y < game->height)
+	{
+		x = 0;
+		while (x < game->width)
+		{
+			if (game->map[y][x] == tile)
+				count++;
+			x++;
+		}
+		y++;
+	}
+	return (count);
+}
+
+static void	find_player(t_game *game)
+{
+	int	x;
+	int	y;
+
+	y = 0;
+	while (y < game->height)
+	{
+		x = 0;
+		while (x < game->width)
+		{
+			if (game->map[y][x] == 'P')
+			{
+				game->player_x = x;
+				game->player_y = y;
+				return ;
+			}
+			x++;
+		}
+		y++;
+	}
+}
+
 const char	*validate_map(t_game *game)
 {
+	size_t	collectibles;
+
 	if (!valid_chars(game))
 		return ("Map contains an invalid character.");
 	if (!check_walls(game))
 		return ("Map must be surrounded by walls.");
+	if (count_tile(game, 'P') != 1)
+		return ("Map must contain exactly one player (P).");
+	if (count_tile(game, 'E') != 1)
+		return ("Map must contain exactly one exit (E).");
+	collectibles = count_tile(game, 'C');
+	if (collectibles == 0)
+		return ("Map must contain at least one collectible (C).");
+	if (collectibles > INT_MAX)
+		return ("Map contains too many collectibles.");
+	game->collectibles = (int)collectibles;
+	find_player(game);
 	return (NULL);
 }
