@@ -15,6 +15,8 @@
 
 # include <stddef.h>
 
+# define TILE_SIZE 32
+
 typedef struct s_game
 {
 	char	**map;
@@ -36,5 +38,7 @@ typedef struct s_game
 const char	*read_map(t_game *game, const char *path);
 const char	*validate_map(t_game *game);
 const char	*validate_path(const t_game *game);
+const char	*run_window(t_game *game);
+int			stop_loop(void *param);
 
 #endif

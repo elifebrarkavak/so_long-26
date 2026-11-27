@@ -1,0 +1,35 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   window.c                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: elikavak <elikavak@student.42istanbul.c    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/28 00:24:27 by elikavak          #+#    #+#             */
+/*   Updated: 2026/11/28 01:13:46 by elikavak         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "so_long.h"
+#include "mlx.h"
+
+#define WINDOW_CLOSE_EVENT 17
+
+int	stop_loop(void *param)
+{
+	t_game	*game;
+
+	game = param;
+	mlx_loop_end(game->mlx);
+	return (0);
+}
+
+const char	*run_window(t_game *game)
+{
+	game->mlx = mlx_init();
+	game->window = mlx_new_window(game->mlx, game->width * TILE_SIZE,
+			game->height * TILE_SIZE, "so_long");
+	mlx_hook(game->window, WINDOW_CLOSE_EVENT, 0, stop_loop, game);
+	mlx_loop(game->mlx);
+	return (NULL);
+}

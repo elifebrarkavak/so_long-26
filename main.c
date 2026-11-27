@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "so_long.h"
+#include "mlx.h"
 #include <stdlib.h>
 #include <unistd.h>
 
@@ -44,6 +45,13 @@ static void	free_map(char **map)
 
 static void	cleanup_game(t_game *game)
 {
+	if (game->mlx != NULL)
+	{
+		if (game->window != NULL)
+			mlx_destroy_window(game->mlx, game->window);
+		mlx_destroy_display(game->mlx);
+		free(game->mlx);
+	}
 	free_map(game->map);
 	*game = (t_game){0};
 }
@@ -61,6 +69,8 @@ int	main(int argc, char **argv)
 		error = validate_map(&game);
 	if (error == NULL)
 		error = validate_path(&game);
+	if (error == NULL)
+		error = run_window(&game);
 	cleanup_game(&game);
 	if (error != NULL)
 		return (report_error(error));
