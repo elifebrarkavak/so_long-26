@@ -29,12 +29,14 @@ static int	report_error(const char *message)
 
 int	main(int argc, char **argv)
 {
-	t_game	game;
+	t_game		game;
+	const char	*error;
 
-	(void)argv;
 	if (argc != 2)
 		return (report_error("Usage: ./so_long <map.ber>"));
 	game = (t_game){0};
-	(void)game;
+	error = read_map(&game, argv[1]);
+	if (error != NULL)
+		return (report_error(error));
 	return (EXIT_SUCCESS);
 }

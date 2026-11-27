@@ -33,4 +33,6 @@ typedef struct s_game
 	void	*exit_image;
 }	t_game;
 
+const char	*read_map(t_game *game, const char *path);
+
 #endif
