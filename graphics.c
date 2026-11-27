@@ -24,10 +24,20 @@ static void	*load_texture(void *mlx, char *path)
 const char	*load_images(t_game *game)
 {
 	game->floor_image = load_texture(game->mlx, "textures/floor.xpm");
+	if (game->floor_image == NULL)
+		return ("Could not load textures/floor.xpm.");
 	game->wall_image = load_texture(game->mlx, "textures/wall.xpm");
+	if (game->wall_image == NULL)
+		return ("Could not load textures/wall.xpm.");
 	game->player_image = load_texture(game->mlx, "textures/ani.xpm");
+	if (game->player_image == NULL)
+		return ("Could not load textures/ani.xpm.");
 	game->collectible_image = load_texture(game->mlx, "textures/coin.xpm");
+	if (game->collectible_image == NULL)
+		return ("Could not load textures/coin.xpm.");
 	game->exit_image = load_texture(game->mlx, "textures/exit.xpm");
+	if (game->exit_image == NULL)
+		return ("Could not load textures/exit.xpm.");
 	return (NULL);
 }
 

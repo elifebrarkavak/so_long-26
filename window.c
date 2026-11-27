@@ -12,6 +12,7 @@
 
 #include "so_long.h"
 #include "mlx.h"
+#include <stdint.h>
 
 #define KEY_PRESS_EVENT 2
 #define KEY_PRESS_MASK 1
@@ -30,9 +31,16 @@ const char	*run_window(t_game *game)
 {
 	const char	*error;
 
+	if (game->width - 1 > INT16_MAX / TILE_SIZE
+		|| game->height - 1 > INT16_MAX / TILE_SIZE)
+		return ("Map is too large for an X11 window.");
 	game->mlx = mlx_init();
+	if (game->mlx == NULL)
+		return ("Could not initialize MiniLibX. Check the X11 display.");
 	game->window = mlx_new_window(game->mlx, game->width * TILE_SIZE,
 			game->height * TILE_SIZE, "so_long");
+	if (game->window == NULL)
+		return ("Could not create the game window.");
 	error = load_images(game);
 	if (error != NULL)
 		return (error);

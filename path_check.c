@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "so_long.h"
+#include <stdint.h>
 #include <stdlib.h>
 
 static char	*copy_tiles(const t_game *game, size_t cells)
@@ -21,6 +22,8 @@ static char	*copy_tiles(const t_game *game, size_t cells)
 	int		y;
 
 	tiles = malloc(cells);
+	if (tiles == NULL)
+		return (NULL);
 	position = 0;
 	y = 0;
 	while (y < game->height)
@@ -90,9 +93,19 @@ const char	*validate_path(const t_game *game)
 	size_t		*stack;
 	const char	*error;
 
+	if (game->width <= 0 || game->height <= 0
+		|| (size_t)game->height > SIZE_MAX / sizeof(*stack) / game->width)
+		return ("Invalid map dimensions for path check.");
 	cells = (size_t)game->width * game->height;
 	tiles = copy_tiles(game, cells);
+	if (tiles == NULL)
+		return ("Could not allocate path data.");
 	stack = malloc(cells * sizeof(*stack));
+	if (stack == NULL)
+	{
+		free(tiles);
+		return ("Could not allocate path data.");
+	}
 	flood_fill(tiles, stack, game->width,
 		(size_t)game->player_y * game->width + game->player_x);
 	error = path_error(tiles, cells);

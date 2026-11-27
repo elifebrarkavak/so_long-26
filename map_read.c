@@ -13,6 +13,7 @@
 #include "so_long.h"
 #include <fcntl.h>
 #include <limits.h>
+#include <stdint.h>
 #include <stdlib.h>
 #include <unistd.h>
 
@@ -82,11 +83,17 @@ static const char	*load_rows(int fd, t_game *game)
 	int	y;
 
 	y = 0;
+	if ((size_t)game->height + 1 > SIZE_MAX / sizeof(*game->map))
+		return ("Map has too many rows.");
 	game->map = malloc(((size_t)game->height + 1) * sizeof(*game->map));
+	if (game->map == NULL)
+		return ("Could not allocate the map.");
 	game->map[0] = NULL;
 	while (y < game->height)
 	{
 		game->map[y] = malloc((size_t)game->width + 1);
+		if (game->map[y] == NULL)
+			return ("Could not allocate a map row.");
 		game->map[y + 1] = NULL;
 		if (read_row(fd, game->map[y], game->width) != game->width)
 			return ("Map changed or could not be read.");
