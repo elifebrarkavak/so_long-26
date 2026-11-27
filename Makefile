@@ -4,13 +4,19 @@ CFLAGS = -Wall -Wextra -Werror
 CPPFLAGS = -Iminilibx-linux
 LDFLAGS = -Lminilibx-linux
 LDLIBS = -lmlx -lXext -lX11 -lm -lbsd
+SRCS = main.c
+OBJS = $(SRCS:.c=.o)
 
-all: minilibx-linux/libmlx.a
+all: $(NAME)
+
+$(NAME): $(OBJS) minilibx-linux/libmlx.a
+	$(CC) $(CFLAGS) $(OBJS) -o $(NAME) $(LDFLAGS) $(LDLIBS)
 
 minilibx-linux/libmlx.a:
 	$(MAKE) -C minilibx-linux
 
 clean:
+	rm -f $(OBJS)
 	$(MAKE) -C minilibx-linux clean
 
 fclean: clean

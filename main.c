@@ -1,0 +1,40 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: elikavak <elikavak@student.42istanbul.c    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/28 00:06:59 by elikavak          #+#    #+#             */
+/*   Updated: 2026/11/28 01:06:13 by elikavak         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "so_long.h"
+#include <stdlib.h>
+#include <unistd.h>
+
+static int	report_error(const char *message)
+{
+	size_t	length;
+
+	length = 0;
+	while (message[length] != '\0')
+		length++;
+	write(STDERR_FILENO, "Error\n", 6);
+	write(STDERR_FILENO, message, length);
+	write(STDERR_FILENO, "\n", 1);
+	return (EXIT_FAILURE);
+}
+
+int	main(int argc, char **argv)
+{
+	t_game	game;
+
+	(void)argv;
+	if (argc != 2)
+		return (report_error("Usage: ./so_long <map.ber>"));
+	game = (t_game){0};
+	(void)game;
+	return (EXIT_SUCCESS);
+}
