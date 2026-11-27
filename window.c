@@ -26,9 +26,14 @@ int	stop_loop(void *param)
 
 const char	*run_window(t_game *game)
 {
+	const char	*error;
+
 	game->mlx = mlx_init();
 	game->window = mlx_new_window(game->mlx, game->width * TILE_SIZE,
 			game->height * TILE_SIZE, "so_long");
+	error = load_images(game);
+	if (error != NULL)
+		return (error);
 	mlx_hook(game->window, WINDOW_CLOSE_EVENT, 0, stop_loop, game);
 	mlx_loop(game->mlx);
 	return (NULL);

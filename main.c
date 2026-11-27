@@ -43,10 +43,25 @@ static void	free_map(char **map)
 	free(map);
 }
 
+static void	destroy_images(t_game *game)
+{
+	if (game->floor_image != NULL)
+		mlx_destroy_image(game->mlx, game->floor_image);
+	if (game->wall_image != NULL)
+		mlx_destroy_image(game->mlx, game->wall_image);
+	if (game->player_image != NULL)
+		mlx_destroy_image(game->mlx, game->player_image);
+	if (game->collectible_image != NULL)
+		mlx_destroy_image(game->mlx, game->collectible_image);
+	if (game->exit_image != NULL)
+		mlx_destroy_image(game->mlx, game->exit_image);
+}
+
 static void	cleanup_game(t_game *game)
 {
 	if (game->mlx != NULL)
 	{
+		destroy_images(game);
 		if (game->window != NULL)
 			mlx_destroy_window(game->mlx, game->window);
 		mlx_destroy_display(game->mlx);
