@@ -77,7 +77,7 @@ int	main(int argc, char **argv)
 	const char	*error;
 
 	if (argc != 2)
-		return (report_error("Usage: ./so_long <map.ber>"));
+		return (report_error("Usage = ./so_long <map name>"));
 	game = (t_game){0};
 	error = read_map(&game, argv[1]);
 	if (error == NULL)
