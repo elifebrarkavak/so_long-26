@@ -24,9 +24,11 @@ static int	has_ber_extension(const char *path)
 	length = 0;
 	while (path[length] != '\0')
 		length++;
-	if (length < 4)
+	if (length < 5)
 		return (0);
 	length -= 4;
+	if (path[length - 1] == '/')
+		return (0);
 	return (path[length] == '.' && path[length + 1] == 'b'
 		&& path[length + 2] == 'e' && path[length + 3] == 'r');
 }
